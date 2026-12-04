@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>a letter for you</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbe3e6;--bg2:#f6c9d0;--paper:#fffaf6;--ink:#4a2530;--red:#b3122d;--soft:#e8899a;--shadow:rgba(120,20,40,.18);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a0f17;--bg2:#3d1420;--paper:#fff3ee;--ink:#4a2530;--red:#e0405a;--soft:#e8899a;--shadow:rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a0f17;--bg2:#3d1420;--paper:#fff3ee;--ink:#4a2530;--red:#e0405a;--shadow:rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 10%,var(--bg2),transparent 55%),var(--bg);font-family:'Fraunces',Georgia,serif;color:var(--ink);overflow-x:hidden}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.hearts i{position:absolute;bottom:-30px;color:var(--soft);opacity:.45;font-style:normal;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+#intro{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px;transition:opacity .6s,transform .6s}
+#intro.gone{opacity:0;transform:scale(.9);pointer-events:none;position:absolute;inset:0}
+.env{width:min(78vw,300px);aspect-ratio:3/2;position:relative;cursor:pointer;border:0;background:none;padding:0;filter:drop-shadow(0 14px 18px var(--shadow));transition:transform .3s}
+.env:hover,.env:focus-visible{transform:translateY(-4px) rotate(-1deg);outline:none}
+.env:focus-visible{filter:drop-shadow(0 0 0 var(--red)) drop-shadow(0 0 6px var(--red))}
+.env svg{width:100%;height:100%}
+.seal{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 3px 8px var(--shadow);animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{50%{transform:translate(-50%,-50%) scale(1.14)}}
+.hand{font-family:'Caveat',cursive;font-size:30px;font-weight:700;color:var(--red);margin:0}
+.sub{font-family:'Caveat',cursive;font-size:22px;margin:0;opacity:.8}
+#letter{position:relative;z-index:1;display:none;max-width:560px;margin:0 auto;padding:36px 18px 120px}
+#letter.show{display:block}
+.paper{background:var(--paper);border-radius:6px 6px 14px 14px;padding:38px 28px 44px;box-shadow:0 18px 40px var(--shadow);position:relative;background-image:repeating-linear-gradient(transparent 0 33px,rgba(179,18,45,.07) 33px 34px);animation:unfold .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:top}
+@keyframes unfold{from{transform:scaleY(.2);opacity:0}to{transform:scaleY(1);opacity:1}}
+.paper::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(90deg,var(--red) 0 14px,var(--soft) 14px 28px);opacity:.85}
+h1{font-family:'Caveat',cursive;font-weight:700;font-size:44px;line-height:1;margin:6px 0 26px;color:var(--red);transform:rotate(-2deg)}
+p.l{font-size:17.5px;line-height:34px;margin:0 0 34px;max-width:62ch}
+.rv{opacity:0;transform:translateY(10px);transition:opacity .9s,transform .9s}
+.rv.in{opacity:1;transform:none}
+.sign{font-family:'Caveat',cursive;font-size:34px;color:var(--red);text-align:right;margin:10px 0 0}
+.bar{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;gap:8px}
+.bar button{font:600 15px 'Fraunces',serif;border:0;border-radius:999px;padding:11px 16px;background:var(--red);color:#fff;box-shadow:0 6px 14px var(--shadow);cursor:pointer}
+.bar button.alt{background:var(--paper);color:var(--red)}
+.bar button:focus-visible{outline:3px solid var(--soft);outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--paper);color:var(--ink);padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:0 6px 14px var(--shadow);z-index:6;opacity:0;transition:opacity .3s;pointer-events:none;max-width:86vw;text-align:center}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.hearts{display:none}.seal{animation:none}.paper{animation:none}.rv{transition:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+
+<section id="intro">
+  <p class="hand">for kevin</p>
+  <button class="env" id="open" aria-label="Open the letter">
+    <svg viewBox="0 0 300 200" aria-hidden="true">
+      <rect x="4" y="4" width="292" height="192" rx="12" fill="#fff4f0" stroke="#e8899a" stroke-width="3"/>
+      <path d="M8 10 L150 112 L292 10" fill="#fbd3d9" stroke="#e8899a" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M8 192 L110 100 M292 192 L190 100" stroke="#e8899a" stroke-width="3" fill="none"/>
+    </svg>
+    <span class="seal" aria-hidden="true">♥</span>
+  </button>
+  <p class="sub">tap to open · put your sound on</p>
+</section>
+
+<main id="letter">
+  <article class="paper">
+    <h1>hi kevin,</h1>
+
+    <p class="l rv">there are so many things i want to say, and every time i find myself wanting to, i end up holding back. i don’t even know when it started or how i got to the point where i became so hesitant to express the things i feel when it comes to you, hindi naman ako ganon pagdating sa’yo</p>
+
+    <p class="l rv">we both know what happened, and we just both ended things like that. nagalit ako sa’yo noon. i wanted to ask so many questions. wala lang ba talaga ‘yon sa’yo? were those words you said to me that time genuine? did you really mean them, or were you just playing along? was it all just casual? was it really nothing to you? gusto kong magtanong, pero parang alam ko naman sa sarili ko kung ano ang sagot kaya hindi ko rin magawang sabihin sa’yo</p>
+
+    <p class="l rv">i know it all started as a joke, purely just teasing and playing around. and it was my fault for falling into it. pero i want to admit na umasa ako, i really thought you were being genuine and serious with me that time. maybe you were, but perhaps not in the same way i thought you were</p>
+
+    <p class="l rv">it was just 1 week. 1 week of flirting and talking, and in that 1 week, i really felt loved. pero the next week, everything suddenly turned cold. sabi mo, “sweet ko ata dati.” i wanted to curse you that time. nasa isip ko, tangina mo pala. then it suddenly hit me, ah, wala lang talaga sa’yo ‘yon. it was just me giving meaning to something that probably meant nothing to you. pero kasi kevin, i really thought you were different. you made me so confused because i didn’t want to see everything as nothing lang, but that’s exactly how it felt with you</p>
+
+    <p class="l rv">but then, i eventually accepted it naman. tumuloy pa tayo sa staycation. it was one of the happiest nights for me, but it would also become a memory that would haunt me for a long time. nagising ako nang mas maaga sa’yo noon. you were cuddling me while you were asleep. hindi ko halos magawang huminga noon. i was even afraid to move an inch because i might wake you up. but at that moment, there was only one thing on my mind, i didn’t want it to end, and i wanted us to last</p>
+
+    <p class="l rv">it was my fault for hoping and expecting that maybe we would grow much closer because of that. maybe you would catch feelings, too, just like i did. maybe you would eventually see me as more than a friend, just like how i saw you as more than a friend. i hoped for too much, sa totoo lang</p>
+
+    <p class="l rv">eventually, it crushed me. nagising na lang ako na gusto ko nang lumayo sa’yo. i don’t even know why. was it because i wanted to stop hoping? was it because i wanted to stop liking you? or was it because i wanted you to realize what i really was to you? hindi ko na rin alam</p>
+
+    <p class="l rv">as much as i wanted to leave all of this unsaid because i value our friendship so much and i never wanted anything to come between us, i realized that i can’t keep holding everything in either. i just hope we can have an open and honest conversation about this because distancing myself from you has been hurting me too, and that’s the last thing i want</p>
+
+    <p class="l rv">i just want to have some clarity, kahit sabihin mo lang na wala lang talaga lahat ng ‘yon sa’yo and that we just weren’t on the same page, ayos lang naman. you don’t have to explain everything in detail or come up with the perfect words. kahit hindi mahaba, okay lang. gusto ko lang talaga malinawan, hehe</p>
+
+    <p class="l rv">i hope that after this, things won’t have to be different between us. i don’t want to keep myself away from you, and i don’t want this to get in the way of the friendship we have. you’re my best friend, and i want you to know that i love you first as my friend, even before anything else</p>
+
+    <p class="sign rv">♥</p>
+  </article>
+</main>
+
+<div class="bar" id="bar" hidden>
+  <button class="alt" id="pick" type="button">♪ add song</button>
+  <button id="mute" type="button" aria-pressed="false">♪ pause</button>
+</div>
+<input type="file" id="file" accept="audio/*" hidden>
+<div class="toast" id="toast" role="status"></div>
+<audio id="song" loop preload="auto"><source src="dress.mp3" type="audio/mpeg"></audio>
+
+<script>
+(function(){
+  var song=document.getElementById('song'),toast=document.getElementById('toast'),
+      mute=document.getElementById('mute'),file=document.getElementById('file'),t;
+  function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(t);t=setTimeout(function(){toast.classList.remove('on')},3600)}
+  var h=document.getElementById('hearts'),ch=['♥','♡','✿','♥'];
+  for(var i=0;i<14;i++){var e=document.createElement('i');e.textContent=ch[i%4];
+    e.style.left=(Math.random()*100)+'%';e.style.fontSize=(12+Math.random()*18)+'px';
+    e.style.animationDuration=(9+Math.random()*10)+'s';e.style.animationDelay=(-Math.random()*14)+'s';h.appendChild(e)}
+  var haveSong=true;
+  song.addEventListener('error',function(){haveSong=false},true);
+  function play(){var p=song.play();if(p&&p.catch)p.catch(function(){haveSong=false;say('tap “add song” and pick Dress by Taylor Swift ♪')})}
+  document.getElementById('open').addEventListener('click',function(){
+    document.getElementById('intro').classList.add('gone');
+    document.getElementById('letter').classList.add('show');
+    document.getElementById('bar').hidden=false;
+    window.scrollTo(0,0);
+    play();
+    setTimeout(function(){if(!haveSong||song.networkState===3)say('no song found. tap “add song” and pick Dress ♪')},900);
+    var els=document.querySelectorAll('.rv');
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
+      els.forEach(function(el){io.observe(el)});
+    }else els.forEach(function(el){el.classList.add('in')});
+  });
+  mute.addEventListener('click',function(){
+    if(song.paused){play();mute.textContent='♪ pause';mute.setAttribute('aria-pressed','false')}
+    else{song.pause();mute.textContent='♪ play';mute.setAttribute('aria-pressed','true')}
+  });
+  document.getElementById('pick').addEventListener('click',function(){file.click()});
+  file.addEventListener('change',function(){
+    var f=file.files&&file.files[0];if(!f)return;
+    song.src=URL.createObjectURL(f);haveSong=true;song.load();play();
+    mute.textContent='♪ pause';mute.setAttribute('aria-pressed','false');say('now playing ♪');
+  });
+})();
+</script>
+</body>
+</html>
